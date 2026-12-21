@@ -1,0 +1,62 @@
+{
+  "det.onnx": {
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/resolve/e6f4fa85f00e168c862bc462aebca69eef9b3d3d/inference.onnx",
+    "bytes": 4826518,
+    "hash": "a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d"
+  },
+  "en.onnx": {
+    "url": "https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec_onnx/resolve/3fafbc3b5dcf93dd72add9f48368be8a3a2cd33b/inference.onnx",
+    "bytes": 7848423,
+    "hash": "b5f833dfc5d0eb71da397b4efa06ebeee9b431b690a47d6af40d77d8eabc557f"
+  },
+  "en.yml": {
+    "url": "https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec_onnx/resolve/3fafbc3b5dcf93dd72add9f48368be8a3a2cd33b/inference.yml",
+    "bytes": 3964,
+    "hash": "91a401a7220881921c249b92852a96f9dbf2132a"
+  },
+  "multi.onnx": {
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/resolve/ed152b8b495f84de93cda5709d768548a9127622/inference.onnx",
+    "bytes": 16534782,
+    "hash": "da72dc72ca4dc220df0dfde68c1dedc31c58d3e76a25871122e5056227d50092"
+  },
+  "multi.yml": {
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/resolve/ed152b8b495f84de93cda5709d768548a9127622/inference.yml",
+    "bytes": 148345,
+    "hash": "176f6d552a120e6fa0a812089fb36c1bb983ce28"
+  },
+  "encoder.onnx": {
+    "url": "https://huggingface.co/mayocream/manga-ocr-onnx/resolve/24b12778d85800835e2ca409236de281b8ab7b9f/encoder_model.onnx",
+    "bytes": 343454249,
+    "hash": "15fa8155fe9bc1a7d25d9bb353debaa4def033d0174e907dbd2dd6d995def85f"
+  },
+  "decoder.onnx": {
+    "url": "https://huggingface.co/mayocream/manga-ocr-onnx/resolve/24b12778d85800835e2ca409236de281b8ab7b9f/decoder_model.onnx",
+    "bytes": 117480262,
+    "hash": "ef7765261e9d1cdc34d89356986c2bbc2a082897f753a89605ae80fdfa61f5e8"
+  },
+  "vocab.txt": {
+    "url": "https://huggingface.co/mayocream/manga-ocr-onnx/resolve/24b12778d85800835e2ca409236de281b8ab7b9f/vocab.txt",
+    "bytes": 30216,
+    "hash": "c57c221cbd6639cc7ac5885d3b29eeef20071b01"
+  },
+  "preprocessor.json": {
+    "url": "https://huggingface.co/mayocream/manga-ocr-onnx/resolve/24b12778d85800835e2ca409236de281b8ab7b9f/preprocessor_config.json",
+    "bytes": 376,
+    "hash": "dd4a0f6f96f5445d69fc44561ae4865fddff445b"
+  },
+  "generation.json": {
+    "url": "https://huggingface.co/mayocream/manga-ocr-onnx/resolve/24b12778d85800835e2ca409236de281b8ab7b9f/generation_config.json",
+    "bytes": 273,
+    "hash": "54712cbae8d020c171323fcb5132eee29d5c08af"
+  },
+  "ctd.onnx": {
+    "url": "https://huggingface.co/dreMaz/mit_models/resolve/a80f1d534b6e4b296967bc751107cc42eb17c900/comictextdetector.pt.onnx",
+    "bytes": 94669756,
+    "hash": "1a86ace74961413cbd650002e7bb4dcec4980ffa21b2f19b86933372071d718f"
+  },
+  "lama.onnx": {
+    "url": "https://huggingface.co/Carve/LaMa-ONNX/resolve/c3c0c9e468934d62e79c329e35d82dd09ff8c444/lama_fp32.onnx",
+    "bytes": 208044816,
+    "hash": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6"
+  }
+}
