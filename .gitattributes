@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.jar binary
+*.png binary
+*.bat text eol=crlf
+
+# Preserve the exact bytes used in the app and upstream source fingerprints.
+android/native/sources.json -text
+android/release-certificate.sha256 -text
+ink/assets.json -text
+.upstream/** -text linguist-vendored=true
