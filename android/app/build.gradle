@@ -1,0 +1,168 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'com.chaquo.python'
+}
+
+def workspace = rootProject.file('..')
+def kit = new File(workspace, '.tools/android/kit')
+def parkKit = new File(workspace, '.tools/park-kit')
+def versionFile = new File(workspace, 'ink/__init__.py')
+def versionString = (versionFile.getText('UTF-8') =~ /__version__\s*=\s*["'](\d+\.\d+\.\d+)["']/)[0][1]
+def parts = versionString.tokenize('.').collect { it.toInteger() }
+def revision = providers.gradleProperty('ccBuild').get().toInteger()
+if (revision < 0 || revision > 99 || parts[1] > 99 || parts[2] > 99) {
+    throw new GradleException('Version components outside supported range')
+}
+def abi = providers.gradleProperty('ccAbi').getOrElse('arm64-v8a')
+if (!(abi in ['arm64-v8a', 'x86_64'])) throw new GradleException('Unsupported ABI')
+def buildPy = new File(workspace, '.tools/python/cpython-3.13-windows-x86_64-none/python.exe')
+def shared = layout.buildDirectory.dir('generated/shared')
+def design = layout.buildDirectory.dir('generated/design')
+def aidlOutput = layout.buildDirectory.dir('generated/ccAidl')
+// Windows aidl.exe writes the dependency file in the system code page. Keep all
+// project paths relative and let Gradle track this single interface directly.
+def compilePdfInterface = tasks.register('compilePdfInterface', Exec) {
+    def aidl = new File('src/main/aidl/app/ccbuffet/mobile/IPdfRaster.aidl')
+    def sdk = androidComponents.sdkComponents.sdkDirectory.get().asFile
+    def compiler = new File(sdk, "build-tools/36.0.0/aidl" + (File.separator == '\\' ? '.exe' : ''))
+    def api = new File(sdk, 'platforms/android-36/framework.aidl')
+    inputs.files(file(aidl.path), api, compiler)
+    outputs.dir(aidlOutput)
+    workingDir(project.projectDir)
+    commandLine compiler.absolutePath, '-p' + api.absolutePath, '-I' + new File('src/main/aidl').path,
+            '-o' + new File('build/generated/ccAidl').path, aidl.path
+}
+def syncDesign = tasks.register('syncDesign') {
+    def base = new File(workspace, 'ink/ui_base.py')
+    def sources = files(
+        fileTree('src/main') { include '**/*.kt', '**/*.py', '**/*.aidl', '**/*.png', '**/*.xml' },
+        'build.gradle', rootProject.file('build.gradle'), rootProject.file('settings.gradle'), rootProject.file('python-wheels.json'),
+        rootProject.file('gradle.properties'), rootProject.file('shared-modules.txt'), rootProject.file('native/runtime.cpp'),
+        rootProject.file('native/sources.json'), rootProject.file('native/CMakeLists.txt'),
+        rootProject.file('pdf/splice.cpp'), rootProject.file('pdf/CMakeLists.txt'), rootProject.file('pdf/sources.json'), base)
+    inputs.files(sources)
+    outputs.dir(design)
+    doLast {
+        def paths = [:]
+        def body = base.getText('UTF-8').split('ICON_PATHS = \\{', 2)[1].split('\\}', 2)[0]
+        (body =~ /"(\w+)":\s*"([^"]+)"/).each { all, name, data -> paths[name] = data }
+        if (!paths.containsKey('book') || !paths.containsKey('scan')) throw new GradleException('Check desktop icons')
+        def output = design.get().file('icons.json').asFile
+        output.parentFile.mkdirs()
+        output.setText(groovy.json.JsonOutput.toJson(paths), 'UTF-8')
+        def fingerprints = new TreeMap()
+        sources.files.each { src ->
+            def rel = workspace.toPath().relativize(src.toPath()).toString().replace('\\', '/')
+            fingerprints[rel] = java.security.MessageDigest.getInstance('SHA-256').digest(src.bytes).encodeHex().toString()
+        }
+        new File(output.parentFile, 'android-inputs.json').setText(groovy.json.JsonOutput.toJson(fingerprints), 'UTF-8')
+    }
+}
+
+android {
+    namespace = 'app.ccbuffet.mobile'
+    compileSdk = 36
+    defaultConfig {
+        applicationId = 'app.ccbuffet.park'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = (parts[0] * 10000 + parts[1] * 100 + parts[2]) * 100 + revision
+        versionName = versionString
+        def index = providers.gradleProperty('ccUpdateIndex').getOrElse('')
+        if (index.length() > 2048 || (index && !(index ==~ /https:\/\/[A-Za-z0-9.\-_:]+\/[A-Za-z0-9_~.\-\/]+/))) {
+            throw new GradleException('ccUpdateIndex must be a stable HTTPS URL')
+        }
+        buildConfigField 'String', 'UPDATE_INDEX', groovy.json.JsonOutput.toJson(index)
+        ndk { abiFilters.add(abi) }
+        testInstrumentationRunner = 'app.ccbuffet.mobile.OfflineTests'
+    }
+    buildTypes {
+        debug { applicationIdSuffix = '.debug' }
+        release { minifyEnabled = false }
+    }
+    buildFeatures { compose = true; buildConfig = true; aidl = false }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    sourceSets {
+        debug { assets.srcDirs += [new File(kit, 'qa')] }
+        main {
+            java.srcDir(aidlOutput.get().asFile)
+            assets.srcDirs += [new File(kit, 'assets'), design.get().asFile, new File(parkKit, 'assets')]
+            kotlin.directories.add(new File(parkKit, 'kotlin').absolutePath)
+            jniLibs.srcDirs += [new File(kit, 'jni'), new File(kit, 'pdf'), new File(parkKit, 'jniLibs')]
+        }
+    }
+    androidResources { noCompress += ['ccb'] }
+    packaging {
+        resources.excludes += ['/META-INF/{AL2.0,LGPL2.1}', 'META-INF/versions/9/OSGI-INF/MANIFEST.MF']
+        jniLibs.useLegacyPackaging = false
+    }
+}
+
+// Explicitly include only platform-independent sources. No local workspaces, paths or credentials.
+def syncCore = tasks.register('syncCore', Sync) {
+    def modules = rootProject.file('shared-modules.txt').getText('UTF-8').tokenize()
+    if (modules.any { !(it ==~ /[a-z_][a-z0-9_]*/) }) throw new GradleException('Invalid shared module name')
+    from(workspace) {
+        include 'ink/assets.json'
+        include modules.collect { 'ink/' + it + '.py' }
+    }
+    into(shared)
+}
+
+chaquopy {
+    defaultConfig {
+        version = '3.13'
+        if (System.getenv('CC_BUILD_PYTHON')) buildPython(System.getenv('CC_BUILD_PYTHON'))
+        else if (buildPy.exists()) buildPython(buildPy.absolutePath)
+        extractPackages('ink')
+        pip {
+            // Android shared libraries from the pinned Flet wheels are staged in jniLibs.
+            // Install only the Python parts and the complete, pinned pure-Python dependency set.
+            options('--no-deps', '--no-index', '--find-links', new File(kit, 'python').absolutePath,
+                    '--find-links', new File(kit, 'wheels').absolutePath,
+                    '--retries', '4', '--timeout', '60')
+            install('ccbuffet-native==1.0')
+            install('numpy==2.5.4')
+            install('pillow==13.0.0')
+            install('pyyaml==6.0.3')
+            install('chaquopy-libyaml==0.2.5')
+            install('httpx==0.29.0')
+            install('httpcore==1.0.9')
+            install('h11==0.16.0')
+            install('anyio==4.16.0')
+            install('certifi==2026.11.20')
+            install('idna==3.22')
+            install('typing-extensions==4.16.0')
+        }
+    }
+    sourceSets {
+        main { srcDir(shared.get().asFile) }
+    }
+}
+tasks.configureEach { t ->
+    if (t.name =~ /install.*PythonRequirements/) {
+        t.inputs.files(fileTree(new File(kit, 'wheels')) { include "*_"+abi.replace('-', '_')+".whl" })
+        t.inputs.file(rootProject.file('python-wheels.json'))
+        t.inputs.files(fileTree(new File(kit, 'python')) { include "*_"+abi.replace('-', '_')+".whl", '*-any.whl' })
+    }
+    if (t.name =~ /(?i)(merge|compile|generate).*Python(Sources|Proxies|Proxy|Bytecode).*/) {
+        t.dependsOn(syncCore)
+    }
+}
+tasks.named('preBuild') { dependsOn(syncCore, syncDesign, compilePdfInterface) }
+
+dependencies {
+    implementation files(new File(workspace, '.tools/native-deps/jna-5.18.1.aar'))
+    implementation platform('androidx.compose:compose-bom:2025.12.01')
+    implementation 'androidx.activity:activity-compose:1.12.2'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.10.0'
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+}

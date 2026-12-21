@@ -1,0 +1,82 @@
+{
+  "flet_libcpp_shared-27.3.13750724-11-py3-none-android_24_arm64_v8a.whl": {
+    "url": "https://pypi.flet.dev/flet-libcpp-shared/",
+    "sha256": "2ade437af638dfdb6a6a7ecea4dca4da391f27e09fcf753e34173f775287d3ea"
+  },
+  "flet_libcpp_shared-27.3.13750724-11-py3-none-android_24_x86_64.whl": {
+    "url": "https://pypi.flet.dev/flet-libcpp-shared/",
+    "sha256": "a551f0c6717717becbb5e0569c151c85b208c7e31befb8c3da48acaf40c54923"
+  },
+  "flet_libfreetype-2.15.0-1-py3-none-android_24_arm64_v8a.whl": {
+    "url": "https://pypi.flet.dev/flet-libfreetype/",
+    "sha256": "8779b70e6d49c322f7cd2bf978b56a943c7cee54f36a55ba003ff59f5e6629f9"
+  },
+  "flet_libfreetype-2.15.0-1-py3-none-android_24_x86_64.whl": {
+    "url": "https://pypi.flet.dev/flet-libfreetype/",
+    "sha256": "8964564395c9cdf20636d5beaa40a2122776188b1e0079a00176e4799958bbc1"
+  },
+  "flet_libjpeg-3.2.1-1-py3-none-android_24_arm64_v8a.whl": {
+    "url": "https://pypi.flet.dev/flet-libjpeg/",
+    "sha256": "8200405b59ddda1d0e6a6c71809267c29328f4130ad4422992b8f61fe4a0adbb"
+  },
+  "flet_libjpeg-3.2.1-1-py3-none-android_24_x86_64.whl": {
+    "url": "https://pypi.flet.dev/flet-libjpeg/",
+    "sha256": "cd883d3c70cf1f71b1627d0d260d21519bd735d4403ec90c715a9dfbe7aec786"
+  },
+  "flet_libtiff-4.7.2-1-py3-none-android_24_arm64_v8a.whl": {
+    "url": "https://pypi.flet.dev/flet-libtiff/",
+    "sha256": "0e4128d79df333df871d9bf46796fb0ec9a15464b529f46e0fcc01b0af00d0ac"
+  },
+  "flet_libtiff-4.7.2-1-py3-none-android_24_x86_64.whl": {
+    "url": "https://pypi.flet.dev/flet-libtiff/",
+    "sha256": "38a1d50d07673f1239d2734ffbcdecefd919008b9433e7b090614a2c6ee742f4"
+  },
+  "flet_libwebp-1.6.0-1-py3-none-android_24_arm64_v8a.whl": {
+    "url": "https://pypi.flet.dev/flet-libwebp/",
+    "sha256": "2377809eff07ec55c79e88525c1bfaa7735202f1bf947143b9f1c36a50b22baf"
+  },
+  "flet_libwebp-1.6.0-1-py3-none-android_24_x86_64.whl": {
+    "url": "https://pypi.flet.dev/flet-libwebp/",
+    "sha256": "60f8647751ed0e6a23fba16519c598ebbc659daaa441323555c7dbcad605100e"
+  },
+  "numpy-2.5.4-1-cp313-cp313-android_24_arm64_v8a.whl": {
+    "url": "https://pypi.flet.dev/numpy/",
+    "sha256": "34f07a7aab7121f201582e421dbfb495f52c198e2c9c3e236aa0173b8cb64e23"
+  },
+  "numpy-2.5.4-1-cp313-cp313-android_24_x86_64.whl": {
+    "url": "https://pypi.flet.dev/numpy/",
+    "sha256": "d0a850837ff1d57b90b7ca818ac892d4421d707c48d8bf746ac7712db7594bb9"
+  },
+  "onnxruntime-android-1.24.3.aar": {
+    "url": "https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.24.3/onnxruntime-android-1.24.3.aar",
+    "sha256": "67397e4a970e75617f765d2015ceaf911917e1d822276cfb5792744e8085cbce"
+  },
+  "opencv4-4.13.0.tar.gz": {
+    "url": "https://sources.buildroot.net/opencv4/opencv4-4.13.0.tar.gz",
+    "sha256": "1d40ca017ea51c533cf9fd5cbde5b5fe7ae248291ddf2af99d4c17cf8e13017d"
+  },
+  "pillow-13.0.0-2-cp313-cp313-android_24_arm64_v8a.whl": {
+    "url": "https://pypi.flet.dev/pillow/",
+    "sha256": "1062bcda92d5b125b869a438bde8d064de86fd21f53e32652ee816458c920eb7"
+  },
+  "pillow-13.0.0-2-cp313-cp313-android_24_x86_64.whl": {
+    "url": "https://pypi.flet.dev/pillow/",
+    "sha256": "5eb0dc6fa958dd1b124c5f22603f38dc7cd3e7e50b213c839d3c767e47c9718b"
+  },
+  "pybind11-3.0.1-py3-none-any.whl": {
+    "url": "https://files.pythonhosted.org/packages/cd/8a/37362fc2b949d5f733a8b0f2ff51ba423914cabefe69f1d1b6aab710f5fe/pybind11-3.0.1-py3-none-any.whl",
+    "sha256": "aa8f0aa6e0a94d3b64adfc38f560f33f15e589be2175e103c0a33c6bce55ee89"
+  },
+  "target-3.13.16-0-arm64-v8a.zip": {
+    "url": "https://repo.maven.apache.org/maven2/com/chaquo/python/target/3.13.16-0/target-3.13.16-0-arm64-v8a.zip",
+    "sha256": "fae8cfd4d3910b6f978b22279fe820c0c6ba49d0ea20f7b106aa6130f1c8f355"
+  },
+  "target-3.13.16-0-x86_64.zip": {
+    "url": "https://repo.maven.apache.org/maven2/com/chaquo/python/target/3.13.16-0/target-3.13.16-0-x86_64.zip",
+    "sha256": "77a6a3325aff0a171c36c11c8c3b2204a53783a3d42c29cff10a5ddecee5bfb6"
+  },
+  "uharfbuzz-0.57.0.tar.gz": {
+    "url": "https://files.pythonhosted.org/packages/e6/48/0b293baafb87b5ccfec082f427fb1e81ce4d27098a8b2ac8db6c76e07e65/uharfbuzz-0.57.0.tar.gz",
+    "sha256": "55136df18a9dd09fec36d1ceb77965f3108de6d86c338b3825feedb0730d84b7"
+  }
+}

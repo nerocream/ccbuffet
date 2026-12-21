@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.Ccbuffet" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#11100F</item>
+        <item name="android:colorAccent">#F49D7D</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:navigationBarColor">#11100F</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <color name="park_accent">#F49D7D</color>
+</resources>

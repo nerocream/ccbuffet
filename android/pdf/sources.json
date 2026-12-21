@@ -1,0 +1,6 @@
+{
+  "qpdf-12.4.3.tar.gz": {
+    "url": "https://github.com/qpdf/qpdf/releases/download/v12.4.3/qpdf-12.4.3.tar.gz",
+    "sha256": "c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563"
+  }
+}

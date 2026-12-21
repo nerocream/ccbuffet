@@ -1,0 +1,10 @@
+plugins {
+    id 'com.android.application' version '9.0.1' apply false
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.2.10' apply false
+    id 'com.chaquo.python' version '17.2.0' apply false
+}
+
+wrapper {
+    gradleVersion = '9.1.0'
+    distributionSha256Sum = 'a17ddd85a26b6a7f5ddb71ff8b05fc5104c0202c6e64782429790c933686c806'
+}
