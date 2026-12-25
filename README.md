@@ -1,8 +1,8 @@
 # ccbuffet
 
-在 Android 手机上阅读漫画，把日语或英语对白翻译成简体或繁体中文，再把译文排回原图。你可以导入手里的图片或 PDF，也可以在站点里先读几页，再挑选想汉化的章节。**手机可独立运行，无需电脑。**
+实现了成人漫画站点的集成，可在Android 手机上阅读漫画，并将其中的日语或英语生肉采用自动化程序翻译成简体或繁体中文版本，受限于技术可能会存在漏译错译的问题，敬请谅解。
 
-**[下载最新正式版](https://github.com/nerocream/ccbuffet/releases/latest)** · [查看历次更新与源码](https://github.com/nerocream/ccbuffet/releases) · [下载离线使用说明](https://github.com/nerocream/ccbuffet/releases/latest/download/QUICKSTART.txt) · [反馈问题](https://github.com/nerocream/ccbuffet/issues)
+**[下载 Android 正式版](https://github.com/nerocream/ccbuffet/releases/latest)** · [下载主分支源码 ZIP](https://github.com/nerocream/ccbuffet/archive/refs/heads/main.zip) · [构建指南](BUILD-PARK.md) · [离线使用说明](https://github.com/nerocream/ccbuffet/releases/latest/download/QUICKSTART.txt) · [反馈问题](https://github.com/nerocream/ccbuffet/issues)
 
 > 首次安装请展开发布页的 **Assets**，下载文件名以 `.apk` 结尾的安装包。阅读本地漫画、识别文字、手动填写译文和排版都可以离线完成。**自动翻译需要自行配置翻译服务**，调用可能产生费用。
 
@@ -127,6 +127,31 @@ https://github.com/nerocream/ccbuffet/releases/latest/download/update.json
 
 ## 源码与许可
 
-在[对应版本的 Releases](https://github.com/nerocream/ccbuffet/releases) 展开 **Assets**，下载 `ccbuffet-版本码-source.zip`。解压后从 `BUILD-PARK.md` 开始，包内包含应用源码、构建脚本、锁定版本的上游源码和预构建资源。GitHub 自动生成的 **Source code (zip / tar.gz)** 仅含这个发布仓库的文档。
+### 如何获取代码
 
-站点与阅读功能参考并复用 [Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) 的部分组件。两个项目独立维护，工作库、账号和密钥各自保存。各组件适用各自的许可，详见发行附件中的 [NOTICE.md](https://github.com/nerocream/ccbuffet/releases/latest/download/NOTICE.md)、[LICENSE](https://github.com/nerocream/ccbuffet/releases/latest/download/LICENSE)、源码包内的第三方声明及应用内「组件与许可」。文件校验值见 [SHA256SUMS.txt](https://github.com/nerocream/ccbuffet/releases/latest/download/SHA256SUMS.txt)。
+| 用途 | 下载方式 |
+| --- | --- |
+| 阅读源码、修改功能或参与开发 | 从本页 **Code → Download ZIP** 获取 [main 分支源码](https://github.com/nerocream/ccbuffet/archive/refs/heads/main.zip)，也可以克隆仓库追踪提交。 |
+| 复现某次发行时的应用代码和构建资源 | 在[对应版本](https://github.com/nerocream/ccbuffet/releases)的 **Assets** 下载 `ccbuffet-版本码-source.zip`，例如 [41209 配套源码包](https://github.com/nerocream/ccbuffet/releases/download/v0.4.12-41209/ccbuffet-41209-source.zip)。 |
+| 在手机上安装和使用 | 在[最新正式版](https://github.com/nerocream/ccbuffet/releases/latest)的 **Assets** 下载 `.apk`。 |
+
+主分支包含 Android 客户端、汉化引擎、原生桥接代码、站点运行时源码和构建工具。模型、字体、预编译库和生成的绑定由[依赖清单](tools/android-kit.lock.json)固定版本。首次构建会从对应 Release 下载并校验构建资料，也可使用本地配套源码包。具体环境和命令见[构建指南](BUILD-PARK.md)。
+
+41209 和 41206 的标签创建于源码迁入主分支之前。查看这两个历史版本时，请使用上表中的配套源码包，GitHub 自动生成的旧标签快照只含当时的文档。
+
+### 从哪里开始读
+
+| 目录 | 主要内容 |
+| --- | --- |
+| [Android 界面](android/app/src/main/java/app/ccbuffet/mobile/) | 工作台、发现、书架、阅读器、导入与更新 |
+| [移动端接口](android/app/src/main/python/) | 本地任务、图片包、站点导入、校对与设置 |
+| [汉化核心](ink/) | 识别复核、气泡分区、翻译、修复和排版 |
+| [推理桥接](android/native/) · [PDF 处理](android/pdf/) | Android 原生 C++ 代码及依赖说明 |
+| [Hentai-Park 源码快照](.upstream/Hentai-Park/) | 锁定版本的 Rust 运行时、插件与相关源码 |
+| [工具](tools/) · [测试](tests/) | 构建、资源准备、发行校验和公开测试 |
+
+开发前可先看[贡献指南](CONTRIBUTING.md)。仅检查源码与依赖清单时无需下载模型。
+
+### 组件与许可
+
+站点与阅读功能参考并复用 [Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) 的部分组件。两个项目独立维护，工作库、账号和密钥各自保存。详见 [LICENSE](LICENSE)、[组件与来源](PARK-NOTICE.md)、[模型与字体声明](THIRD_PARTY.md)、[Android 第三方声明](android/THIRD_PARTY_ANDROID.md)及应用内「组件与许可」。各组件适用各自的许可。发布附件的校验值见 [SHA256SUMS.txt](https://github.com/nerocream/ccbuffet/releases/latest/download/SHA256SUMS.txt)。
